@@ -70,7 +70,10 @@ module.exports = async (req, res) => {
       // 문의 내용은 기록하지 않고 오류 종류만 남김
       const detail = await r.json().catch(() => ({}));
       console.error("Resend 오류", r.status, detail.name);
-      return reply(502, `send-${r.status}`); // 401: 키 문제, 403: 받는·보내는 주소 문제
+      // 원인 구분용 (주소와 키는 응답에 넣지 않음). testing: 가입 주소로만 발송 가능, domain: 보내는 도메인 미인증
+      const reason = /testing emails/i.test(detail.message) ? "testing" : /domain/i.test(detail.message) ? "domain" : "other";
+      const set = ["CONTACT_TO", "CONTACT_FROM"].filter(env).join("+") || "none";
+      return reply(502, `send-${r.status}-${reason} set:${set}`);
     }
   } catch (e) {
     console.error("Resend 연결 실패", e.name);
