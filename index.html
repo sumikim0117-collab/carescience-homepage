@@ -269,14 +269,39 @@
     <!-- 문의 -->
     <section class="section wrap" id="contact">
       <div class="contact">
-        <div>
+        <div class="contact-text">
           <p class="eyebrow">Contact</p>
           <h2>건강한 변화를, <br>함께 만들어갑니다.</h2>
           <p>기관 프로그램 도입부터 기업 협력까지. <br>일정과 예산이 정해지지 않아도 편하게 문의해 주세요.</p>
-          <div class="btns"><button class="btn navy" type="button" data-open="d-inquiry">도입 문의하기</button><button class="btn line copy" type="button" data-copy="carescience0602@gmail.com">이메일 복사</button></div>
-          <p class="mail"><a href="mailto:carescience0602@gmail.com">carescience0602@gmail.com</a> <span class="copy-msg" role="status"></span></p>
+          <p class="mail"><a href="mailto:carescience0602@gmail.com">carescience0602@gmail.com</a><button class="btn line sm copy" type="button" data-copy="carescience0602@gmail.com">이메일 복사</button><span class="copy-msg" role="status"></span></p>
+          <img src="images/day-coach.webp" alt="청춘이DAY!에서 지도자와 함께하는 어르신들" loading="lazy">
         </div>
-        <img src="images/day-coach.webp" alt="청춘이DAY!에서 지도자와 함께하는 어르신들" loading="lazy">
+          <form id="inquiry" novalidate>
+            <p class="full form-note"><strong>아래 내용을 적고 보내기만 누르면 담당자 메일로 전달됩니다.</strong> <span class="req">*</span> 표시는 필수입니다.</p>
+            <div class="f"><label for="q-org">기관명 <span class="req">*</span></label><input id="q-org" name="org" type="text" maxlength="100" required autocomplete="organization"></div>
+            <div class="f"><label for="q-name">담당자 이름 <span class="req">*</span></label><input id="q-name" name="name" type="text" maxlength="50" required autocomplete="name"></div>
+            <div class="f full"><label for="q-contact">연락처 <span class="req">*</span></label><input id="q-contact" name="contact" type="text" maxlength="100" required placeholder="전화번호 또는 이메일"></div>
+            <div class="f full"><label for="q-message">문의 내용 <span class="req">*</span></label><textarea id="q-message" name="message" rows="4" maxlength="2000" required></textarea></div>
+            <div class="f"><label for="q-schedule">희망 일정 <small>(선택)</small></label><input id="q-schedule" name="schedule" type="text" maxlength="100"></div>
+            <div class="f"><label for="q-people">예상 인원 <small>(선택)</small></label><input id="q-people" name="people" type="text" maxlength="50"></div>
+            <div class="trap" aria-hidden="true"><label for="q-website">비워 두세요</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="full">
+              <label class="check"><input id="q-agree" type="checkbox" required> <span>개인정보 수집·이용에 동의합니다. <span class="req">*</span></span></label>
+              <details>
+                <summary>수집 항목과 보유 기간 보기</summary>
+                <!-- 보유 기간이 정해지면 "준비 중"을 바꿔 주세요 -->
+                <ul class="consent">
+                  <li>수집 목적: 도입·제휴 문의 확인과 답변</li>
+                  <li>수집 항목: 기관명, 담당자 이름, 연락처, 문의 내용, 희망 일정(선택), 예상 인원(선택)</li>
+                  <li>보유 기간: 준비 중</li>
+                  <li>전달 방법: 문의 내용은 해외 이메일 발송 서비스 Resend(미국)를 거쳐 담당자 메일로 전달됩니다.</li>
+                  <li>동의하지 않을 수 있으며, 이 경우 양식으로 문의를 보낼 수 없습니다.</li>
+                </ul>
+              </details>
+            </div>
+            <button class="btn blue full" type="submit">문의 메일 보내기</button>
+            <div class="result full" id="q-result" role="status" tabindex="-1" hidden></div>
+          </form>
       </div>
     </section>
   </main>
@@ -368,36 +393,6 @@
       <p>청춘이DAY! 카드뉴스입니다.</p>
     </div>
   </dialog>
-  <dialog id="d-inquiry" aria-labelledby="d-inquiry-t">
-    <button class="close" type="button" aria-label="닫기">×</button>
-    <div class="dlg-text">
-      <h2 id="d-inquiry-t">도입 문의하기</h2>
-      <p id="q-intro">일정과 예산이 정해지지 않아도 편하게 문의해 주세요. <span class="req">*</span> 표시는 꼭 적어 주세요.</p>
-      <form id="inquiry" novalidate>
-        <div class="f"><label for="q-org">기관명 <span class="req">*</span></label><input id="q-org" name="org" type="text" maxlength="100" required autocomplete="organization"></div>
-        <div class="f"><label for="q-name">담당자 이름 <span class="req">*</span></label><input id="q-name" name="name" type="text" maxlength="50" required autocomplete="name"></div>
-        <div class="f full"><label for="q-contact">연락처 <span class="req">*</span></label><input id="q-contact" name="contact" type="text" maxlength="100" required placeholder="전화번호 또는 이메일"></div>
-        <div class="f"><label for="q-schedule">희망 일정 (선택)</label><input id="q-schedule" name="schedule" type="text" maxlength="100"></div>
-        <div class="f"><label for="q-people">예상 인원 (선택)</label><input id="q-people" name="people" type="text" maxlength="50"></div>
-        <div class="f full"><label for="q-message">문의 내용 <span class="req">*</span></label><textarea id="q-message" name="message" rows="5" maxlength="2000" required></textarea></div>
-        <div class="trap" aria-hidden="true"><label for="q-website">비워 두세요</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="full">
-          <!-- 보유 기간이 정해지면 "준비 중"을 바꿔 주세요 -->
-          <ul class="consent">
-            <li>수집 목적: 도입·제휴 문의 확인과 답변</li>
-            <li>수집 항목: 기관명, 담당자 이름, 연락처, 문의 내용, 희망 일정(선택), 예상 인원(선택)</li>
-            <li>보유 기간: 준비 중</li>
-            <li>전달 방법: 문의 내용은 해외 이메일 발송 서비스 Resend(미국)를 거쳐 담당자 메일로 전달됩니다.</li>
-            <li>동의하지 않을 수 있으며, 이 경우 양식으로 문의를 보낼 수 없습니다.</li>
-          </ul>
-          <label class="check"><input id="q-agree" type="checkbox"> <span>개인정보 수집·이용에 동의합니다. <span class="req">*</span></span></label>
-        </div>
-        <button class="btn blue full" type="submit" disabled>문의 보내기</button>
-      </form>
-      <div class="result" id="q-result" role="status" tabindex="-1" hidden></div>
-    </div>
-  </dialog>
-
   <script src="js/main.js"></script>
 </body>
 </html>

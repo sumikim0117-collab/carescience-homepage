@@ -200,12 +200,11 @@ dt { font-weight: 700; color: var(--deep); }
 .partner h2, .contact h2 { color: #14395c; }
 .partner p:not(.eyebrow) { margin: 10px 0 18px; }
 .partner-btns { flex: none; display: grid; gap: 9px; width: 190px; }
-.contact { display: grid; grid-template-columns: 1.27fr 1fr; border-radius: 36px 90px 36px 36px; overflow: hidden; background: #ecf4fc; }
-.contact > div { padding: 54px 56px; }
-.contact > img { width: 100%; height: 100%; min-height: 390px; }
+.contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; padding: 50px; border-radius: 36px 90px 36px 36px; background: #ecf4fc; }
 .contact h2 { margin-bottom: 18px; }
-.contact .btns { margin-top: 24px; }
-.mail { margin-top: 16px; }
+.contact-text { display: flex; flex-direction: column; min-width: 0; }
+.contact-text > img { flex: 1; width: 100%; height: 0; min-height: 240px; margin-top: 28px; border-radius: 26px; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; }
 
 /* 하단 */
 .footer { background: #081f3d; color: #fff; padding-block: 60px 26px; }
@@ -229,7 +228,9 @@ dialog > img { width: 100%; max-height: 340px; }
 .close { position: sticky; float: right; top: 14px; z-index: 1; width: 46px; height: 46px; margin: 14px 14px -60px 0; border: 0; border-radius: 50%; background: var(--navy); color: #fff; font-size: 27px; line-height: 1; }
 
 /* 문의 양식 */
-#inquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; margin-top: 20px; }
+#inquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; padding: 30px; border-radius: 26px; background: #fff; box-shadow: 0 12px 34px rgba(10,36,68,.08); }
+.f small { font-size: 16px; font-weight: 500; }
+#inquiry .btn { min-height: 56px; font-size: 19px; }
 .full { grid-column: 1 / -1; }
 .f { min-width: 0; }
 .f label { display: block; margin-bottom: 4px; font-weight: 650; }
@@ -239,11 +240,13 @@ dialog > img { width: 100%; max-height: 340px; }
 .f ::placeholder { color: #5a6b7e; opacity: 1; }
 .f [aria-invalid=true] { border: 2px solid #b3261e; }
 .trap { position: absolute; left: -9999px; }
-.consent { padding: 14px 18px; border-radius: 14px; background: var(--pale); font-size: 16px; }
-.check { display: flex; align-items: flex-start; gap: 11px; margin-top: 12px; font-weight: 650; cursor: pointer; }
+details { margin-top: 6px; }
+summary { width: fit-content; font-size: 16px; color: var(--blue); cursor: pointer; }
+.consent { margin-top: 8px; padding: 14px 18px; border-radius: 14px; background: var(--pale); font-size: 16px; }
+.check { display: flex; align-items: flex-start; gap: 11px; font-weight: 650; cursor: pointer; }
 .check input { flex: none; width: 24px; height: 24px; margin: 3px 0 0; accent-color: var(--blue); }
 .btn:disabled { background: #dfe5ec; color: var(--soft); cursor: not-allowed; }
-.result { margin-top: 18px; padding: 18px 20px; border: 2px solid var(--blue); border-radius: 14px; font-weight: 650; }
+.result { padding: 18px 20px; border: 2px solid var(--blue); border-radius: 14px; font-weight: 650; }
 .result a { display: block; margin-top: 6px; color: var(--blue); }
 
 @media (max-width: 1100px) {
@@ -265,7 +268,8 @@ dialog > img { width: 100%; max-height: 340px; }
   .feature > img { min-height: 0; height: auto; aspect-ratio: 3 / 2; }
   .news { grid-template-rows: none; }
   .news-main { grid-row: auto; }
-  .contact > img { order: -1; min-height: 0; height: 230px; object-position: 50% 30%; }
+  .contact { gap: 30px; padding: 36px; }
+  .contact-text > img { display: none; }
   .media-list { grid-template-columns: 1fr 1fr; }
   .media-list button { flex-direction: column; align-items: stretch; }
   .media-list img { width: 100%; height: auto; aspect-ratio: 5 / 3; }
@@ -322,9 +326,9 @@ dialog > img { width: 100%; max-height: 340px; }
   .terms div { grid-template-columns: 1fr; gap: 2px; }
   .partner { padding: 26px 22px; }
   .partner-btns .btn { padding-inline: 8px; }
-  .contact { border-radius: 26px 60px 26px 26px; }
-  .contact > div { padding: 26px 20px 30px; }
-  .contact .btn { padding-inline: 18px; }
+  .contact { padding: 28px 16px 16px; border-radius: 26px 60px 26px 26px; }
+  .contact-text { padding-inline: 6px; }
+  #inquiry { padding: 22px 16px; }
   .foot-end { flex-wrap: wrap; }
   .dlg-text { padding: 24px 22px 28px; }
 }

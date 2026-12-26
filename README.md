@@ -5,7 +5,7 @@ HTML·CSS·JavaScript로 만든 한 페이지 정적 사이트입니다. 설치�
 
 ## 문의 받는 방법 (Resend 연동)
 
-"도입 문의하기" 양식을 보내면 `api/contact.js`(Vercel 서버 함수)가 Resend로 메일을 발송합니다. API 키는 코드에 넣지 않고 Vercel 환경변수로만 넣습니다.
+문의 섹션의 양식을 보내면 `api/contact.js`(Vercel 서버 함수)가 Resend로 메일을 발송합니다. API 키는 코드에 넣지 않고 Vercel 환경변수로만 넣습니다.
 
 1. https://resend.com 에 **문의를 받을 메일 주소로** 가입합니다.
 2. API Keys에서 키를 만듭니다. 권한은 **Sending access**로 충분합니다.

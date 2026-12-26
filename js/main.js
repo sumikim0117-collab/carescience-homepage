@@ -84,13 +84,12 @@ const agree = $("q-agree");
 const sendBtn = form.querySelector("[type=submit]");
 const requiredFields = [...form.querySelectorAll("[required]")];
 let sending = false;
-const syncSend = () => { sendBtn.disabled = sending || !agree.checked; };
-agree.addEventListener("change", syncSend);
-syncSend();
 
 function checkField(field) {
-  const ok = field.value.trim() !== "";
-  const err = field.parentNode.querySelector(".err");
+  const isAgree = field === agree;
+  const ok = isAgree ? field.checked : field.value.trim() !== "";
+  const box = isAgree ? field.closest(".full") : field.parentNode;
+  const err = box.querySelector(".err");
   if (ok) {
     err?.remove();
     field.removeAttribute("aria-invalid");
@@ -99,8 +98,8 @@ function checkField(field) {
     const p = document.createElement("p");
     p.className = "err";
     p.id = field.id + "-err";
-    p.textContent = "필수 항목입니다. 내용을 적어 주세요.";
-    field.after(p);
+    p.textContent = isAgree ? "동의해 주셔야 문의를 보낼 수 있습니다." : "필수 항목입니다. 내용을 적어 주세요.";
+    (isAgree ? field.parentNode : field).after(p);
     field.setAttribute("aria-invalid", "true");
     field.setAttribute("aria-describedby", p.id);
   }
@@ -125,13 +124,12 @@ function showResult(text, link) {
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (sending || !agree.checked) return;
+  if (sending) return;
   const bad = requiredFields.filter((f) => !checkField(f));
   if (bad.length) { bad[0].focus(); return; }
 
   const data = { ...Object.fromEntries(new FormData(form)), agree: true };
-  sending = true;
-  syncSend();
+  sending = sendBtn.disabled = true;
   sendBtn.textContent = "보내는 중";
   $("q-result").hidden = true;
   try {
@@ -142,7 +140,7 @@ form.addEventListener("submit", async (e) => {
     });
     if (!res.ok) throw new Error(res.status);
     form.reset();
-    showResult("문의가 접수되었습니다");
+    showResult("문의가 접수되었습니다. 담당자가 확인하고 연락드리겠습니다.");
   } catch {
     // 전송에 실패하면 적은 내용을 그대로 두고 메일 앱으로 보내는 방법을 안내
     const body = [...form.querySelectorAll(".f")]
@@ -151,8 +149,7 @@ form.addEventListener("submit", async (e) => {
     showResult("문의를 보내지 못했습니다. 잠시 뒤 다시 시도하시거나 이메일로 보내 주세요.",
       `mailto:carescience0602@gmail.com?subject=${encodeURIComponent("도입 문의")}&body=${encodeURIComponent(body)}`);
   } finally {
-    sending = false;
-    sendBtn.textContent = "문의 보내기";
-    syncSend();
+    sending = sendBtn.disabled = false;
+    sendBtn.textContent = "문의 메일 보내기";
   }
 });
