@@ -43,15 +43,16 @@ module.exports = async (req, res) => {
     values[key] = value;
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const env = (name) => (process.env[name] || "").trim();
+  const apiKey = env("RESEND_API_KEY");
   if (!apiKey) {
     console.error("RESEND_API_KEY 환경변수가 없습니다.");
     return reply(503, "config");
   }
 
   const mail = {
-    from: process.env.CONTACT_FROM || "CareScience <onboarding@resend.dev>",
-    to: [process.env.CONTACT_TO || "carescience0602@gmail.com"],
+    from: env("CONTACT_FROM") || "CareScience <onboarding@resend.dev>",
+    to: [env("CONTACT_TO") || "carescience0602@gmail.com"],
     subject: `[홈페이지 문의] ${values.org.replace(/\s+/g, " ")}`,
     text: FIELDS.filter(([key]) => values[key]).map(([key, label]) => `${label}: ${values[key]}`).join("\n"),
   };
@@ -69,11 +70,11 @@ module.exports = async (req, res) => {
       // 문의 내용은 기록하지 않고 오류 종류만 남김
       const detail = await r.json().catch(() => ({}));
       console.error("Resend 오류", r.status, detail.name);
-      return reply(502, "send");
+      return reply(502, `send-${r.status}`); // 401: 키 문제, 403: 받는·보내는 주소 문제
     }
   } catch (e) {
     console.error("Resend 연결 실패", e.name);
-    return reply(502, "send");
+    return reply(502, "send-network");
   }
   return reply(200);
 };
